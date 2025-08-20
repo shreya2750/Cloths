@@ -1,0 +1,59 @@
+import { useState } from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { ShoppingCart } from "lucide-react";
+
+const products = [ { id: 1, name: "Festive Silk Saree", price: 2499, image: "https://via.placeholder.com/300x400.png?text=Silk+Saree", }, { id: 2, name: "Embroidered Kurti", price: 1299, image: "https://via.placeholder.com/300x400.png?text=Kurti", }, { id: 3, name: "Trendy Anarkali Suit", price: 1899, image: "https://via.placeholder.com/300x400.png?text=Anarkali", }, ];
+
+export default function EvaaStore() { const [cart, setCart] = useState([]);
+
+const addToCart = (product) => { setCart([...cart, product]); };
+
+const total = cart.reduce((acc, item) => acc + item.price, 0);
+
+return ( <div className="min-h-screen bg-gradient-to-b from-pink-50 to-rose-100 p-6"> {/* Header */} <header className="text-center mb-10"> <h1 className="text-4xl font-bold text-pink-700">Evaa</h1> <p className="text-gray-600 text-lg mt-2"> Women’s Ethnic & Trendy Wear </p> </header>
+
+{/* Product Grid */}
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {products.map((product) => (
+      <Card key={product.id} className="shadow-lg rounded-2xl overflow-hidden">
+        <img src={product.image} alt={product.name} className="w-full h-72 object-cover" />
+        <CardContent className="p-4 text-center">
+          <h2 className="text-xl font-semibold text-gray-800">{product.name}</h2>
+          <p className="text-pink-600 font-bold mt-2">₹{product.price}</p>
+          <Button
+            onClick={() => addToCart(product)}
+            className="mt-3 bg-pink-600 hover:bg-pink-700 text-white rounded-xl"
+          >
+            <ShoppingCart className="mr-2 h-4 w-4" /> Add to Cart
+          </Button>
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+
+  {/* Cart Section */}
+  <div className="mt-12 bg-white p-6 rounded-2xl shadow-md max-w-xl mx-auto">
+    <h2 className="text-2xl font-bold text-gray-700 mb-4">Your Cart</h2>
+    {cart.length === 0 ? (
+      <p className="text-gray-500">Your cart is empty.</p>
+    ) : (
+      <>
+        <ul className="space-y-2">
+          {cart.map((item, index) => (
+            <li key={index} className="flex justify-between text-gray-700">
+              {item.name} <span>₹{item.price}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="flex justify-between mt-4 font-bold text-gray-800">
+          <span>Total:</span>
+          <span>₹{total}</span>
+        </div>
+        <Button className="mt-4 w-full bg-green-600 hover:bg-green-700 text-white rounded-xl">
+          Proceed to Checkout (COD / Online)
+        </Button>
+      </>
+    )}
+  </div>
+</div>
+
+); }
+
